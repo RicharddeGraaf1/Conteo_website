@@ -241,7 +241,7 @@ async function overzicht(){
   const lijst=[];
   for(const r of rows)for(const a of D){const o=r.art[a.id];if(o&&(done(a.id)||!r.eigen))lijst.push({r,a,o})}
   const tel=k=>lijst.filter(x=>x.o.voorkeur==k).length;
-  $('#ovsub').textContent=rows.length>1?`${rows.length} beoordelaars, ${lijst.length} ingevulde artikelen`:`Uw eigen oordelen: ${D.filter(a=>done(a.id)==2).length} van ${D.length} artikelen volledig. Oordelen van anderen ziet alleen de eigenaar.`;
+  $('#ovsub').textContent=rows.length>1?`${rows.length} beoordelaars, ${lijst.length} ingevulde artikelen`:`Uw oordelen: ${D.filter(a=>done(a.id)==2).length} van ${D.length} artikelen met een voorkeur.`+(ref?' Oordelen van anderen ziet alleen de eigenaar.':'');
   const cells=x=>[x.a.naam,x.r.wie,lbl(VOORKEUR,x.o.voorkeur),x.o.toelichting||''];
   const kop=['Artikel','Beoordelaar','Voorkeur','Toelichting'];
   $('#ovbody').innerHTML=lijst.length?`<div class="sum"><div><strong>${tel('bot')}</strong><span>voorkeur voor de bot</span></div><div><strong>${tel('skill')}</strong><span>voorkeur voor bot + skill</span></div><div><strong>${tel('geen')}</strong><span>geen van beide</span></div></div>
