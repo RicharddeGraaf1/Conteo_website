@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beoordeling transitievoorstellen</title>
+<meta name="claude:search" content="Beoordelingsscherm voor een jurist: tien bestemmingsplanartikelen staan elk in drie versies naast elkaar, het oude artikel, het automatische voorstel van de bot en het voorstel van de bot met de schrijfinstructie. Per artikel kiest de beoordelaar een voorkeur en schrijft een toelichting. Een overzicht verzamelt de oordelen om te downloaden of te kopiëren.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#5a6268,#9aa8ae);--line:light-dark(#d5dde1,#2a3a42);--panel:light-dark(#e3ecf0,#18262d);--red:light-dark(#e3120b,#ff5b4f);--slate:light-dark(#2e6f8e,#7fbad6);--slate-bg:light-dark(#2e6f8e,#2f6d8a);--sel:light-dark(#fff,#fff);--warn:light-dark(#fff4d6,#3a3014);--hh:112px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}html{scroll-padding-top:calc(var(--hh) + 50px)}
+.wrap{max-width:1600px;margin:0 auto;padding-inline:20px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:var(--slate)}
+/* kop */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding-block:10px 6px}
+.tab{background:var(--red);color:#fff;font-weight:700;padding:3px 9px;font-size:13px}
+.bar h1{font:600 19px/1.2 "Source Serif 4",Georgia,serif;margin:0;flex:1 1 260px}
+.bar a{font-weight:500;text-decoration:none;padding:8px 2px}
+.bar a[aria-current]{color:var(--ink);border-bottom:2px solid var(--red)}
+#prog{font-weight:600}
+.save{font-size:13px;color:var(--mute)}.save.err{color:var(--red);font-weight:600}
+nav.scroll{display:flex;gap:6px;padding-block:4px 10px;scrollbar-width:thin}
+nav a{flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink);font-size:14px;white-space:nowrap}
+nav a i{font-style:normal;width:16px;height:16px;border-radius:50%;border:1.5px solid var(--mute);display:inline-grid;place-items:center;font-size:11px;line-height:1}
+nav a.half i{border-color:var(--slate);background:linear-gradient(90deg,var(--slate) 50%,transparent 50%)}
+nav a.done i{background:var(--slate);border-color:var(--slate);color:#fff}
+nav a[aria-current]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* artikel */
+.ahead{display:flex;flex-wrap:wrap;align-items:end;gap:10px 20px;padding-block:22px 14px}
+.ahead h2{font:600 clamp(28px,4vw,42px)/1.05 "Source Serif 4",Georgia,serif;margin:0;flex:1 1 300px}
+.meta{margin:0 0 6px;color:var(--mute);font-size:14px}
+.pn{display:flex;gap:8px}
+.btn{min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--bg);cursor:pointer;border-radius:4px;font-weight:500}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 340px;gap:0 22px;align-items:start;padding-bottom:60px}
+.col{border-top:3px solid var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif}
+.col.bot{border-color:var(--slate)}.col.skill{border-color:var(--red)}
+.col h3{position:sticky;top:var(--hh);z-index:2;background:var(--bg);margin:0 0 6px;padding:10px 0 8px;font:700 15px/1.3 Inter,sans-serif;border-bottom:1px solid var(--line)}
+.col h3 small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.col p{margin:0 0 7px}
+.col p.sub{padding-left:1.4em;text-indent:-1.4em}
+.col .k{font:700 14px/1.35 Inter,sans-serif;margin:16px 0 6px}
+.col .k:first-of-type{margin-top:6px}
+.rol{display:block;font:600 12.5px/1.3 Inter,sans-serif;color:var(--slate);margin:16px 0 4px}
+.rol:first-child{margin-top:6px}
+.ingr{font:13px/1.45 Inter,sans-serif;color:var(--mute)}
+.box{font:14px/1.5 Inter,sans-serif;background:var(--panel);padding:10px 12px;margin:16px 0}
+.box b{display:block;margin-bottom:4px}.box p{margin:0 0 5px}
+details.why{font:14px/1.45 Inter,sans-serif;margin:18px 0 0;border-top:1px solid var(--line)}
+details.why summary{cursor:pointer;padding:10px 0;font-weight:600;min-height:44px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+/* oordeel */
+.oordeel{position:sticky;top:var(--hh);max-height:calc(100vh - var(--hh) - 10px);overflow:auto;background:var(--panel);padding:14px 16px 18px;border-top:3px solid var(--ink)}
+.oordeel h3{margin:0 0 4px;font-size:17px}
+.oordeel .hint{font-size:13px;color:var(--mute);margin:0 0 10px}
+fieldset{border:0;margin:0 0 12px;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:4px;font-size:14px}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{flex:1 1 0;text-align:center;padding:9px 8px;min-height:40px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:13.5px;border-radius:3px;line-height:1.25}
+.seg input:checked+label{background:var(--slate-bg);border-color:var(--slate-bg);color:var(--sel);font-weight:600}
+.seg input:focus-visible+label{outline:3px solid var(--red);outline-offset:1px}
+textarea{display:block;margin-bottom:12px;width:100%;min-height:220px;font-size:16px;padding:8px;border:1px solid var(--line);background:var(--bg);border-radius:3px;resize:vertical}
+.flab{display:block;font-weight:700;font-size:14px;margin:4px 0}
+.oordeel .btn.go{width:100%;margin-top:12px}
+.status{font-size:13px;margin-top:8px;color:var(--mute)}
+/* uitleg */
+.hero{background:var(--panel)}
+.hero .wrap{padding-block:34px 30px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center}
+.hero h2{font:600 clamp(30px,4vw,48px)/1.06 "Source Serif 4",Georgia,serif;margin:0 0 14px}
+.hero p{font-size:17px;max-width:60ch;margin:0 0 14px}
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.peek div{background:var(--bg);padding:12px;border-top:3px solid var(--ink);font:14px/1.5 "Source Serif 4",Georgia,serif;max-height:300px;overflow:hidden;position:relative}
+.peek div::after{content:"";position:absolute;inset:auto 0 0;height:60px;background:linear-gradient(transparent,var(--bg))}
+.peek div:nth-child(2){border-color:var(--slate)}.peek div:nth-child(3){border-color:var(--red)}
+.peek b{display:block;font:700 13px/1.3 Inter,sans-serif;margin-bottom:6px}
+.uit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px 50px}
+.uit h3{font-size:17px;margin:0 0 8px}
+.uit p,.uit li{font-size:15.5px;max-width:62ch}
+.uit ol{padding-left:1.2em;margin:0}
+.uit li{margin-bottom:6px}
+/* overzicht */
+.ov{padding-block:24px 60px}
+.ov h2{font:600 clamp(28px,3.5vw,40px)/1.08 "Source Serif 4",Georgia,serif;margin:0 0 6px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:20px 0 26px}
+.sum div{border-top:3px solid var(--ink);padding-top:8px}
+.sum div:nth-child(2){border-color:var(--slate)}.sum div:nth-child(3){border-color:var(--red)}
+.sum strong{display:block;font:600 40px/1 "Source Serif 4",serif}
+.sum span{font-size:14px;color:var(--mute)}
+.ov table{font-size:14px}
+.ov td:first-child{font-weight:600;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 18px}
+.empty{padding:30px 0;color:var(--mute)}
+@media(max-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.oordeel{grid-column:1/-1;position:static;max-height:none;margin-top:26px}.oordeel textarea{min-height:140px}}
+@media(max-width:900px){:root{--hh:104px}.grid{grid-template-columns:minmax(0,1fr)}.col{margin-bottom:26px}.hero .wrap,.uit{grid-template-columns:minmax(0,1fr)}.peek{grid-template-columns:minmax(0,1fr)}.peek div{max-height:150px}.bar h1{font-size:17px}}
+@media(max-width:600px){.top{position:static}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.sum{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap bar">
+    <span class="tab">Locus</span>
+    <h1>Beoordeling transitievoorstellen</h1>
+    <span id="prog">0 van 10 beoordeeld</span>
+    <span id="save" class="save">Wordt geladen…</span>
+    <a href="#uitleg" id="l-uitleg">Uitleg</a>
+    <a href="#overzicht" id="l-overzicht">Overzicht</a>
+  </div>
+  <nav class="scroll wrap" id="nav" aria-label="Artikelen"></nav>
+</header>
+<main id="main"><p class="wrap empty">Artikelen worden geladen…</p></main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='transitie-jurist-oordelen-v1';
+const VOORKEUR=[['bot','Bot'],['skill','Bot + skill'],['geen','Geen van beide']];
+const lbl=(lst,v)=>(lst.find(x=>x[0]==v)||[,''])[1];
+let D=[],S={artikelen:{}},db=null,ref=null,user=null,uid=null,ready=false,saving=false,again=false,timer=0,refused=false;
+
+/* ---------- opslag ---------- */
+const now=()=>Date.now();
+function merge(into,from){for(const [k,v] of Object.entries(from?.artikelen||{}))if(!into.artikelen[k]||(v.at||0)>(into.artikelen[k].at||0))into.artikelen[k]=v;return into}
+try{merge(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){console.warn('[oordelen] lokale kopie niet leesbaar',e)}
+const hot=window.claude?.hot;
+hot?.snapshot(()=>S);
+if(hot)hot.ready(d=>{if(d)merge(S,d);if(D.length)route()});
+function setStatus(t,err){const e=$('#save');e.textContent=t;e.classList.toggle('err',!!err)}
+function local(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){console.warn('[oordelen] lokale opslag niet beschikbaar',e)}}
+function changed(){local();clearTimeout(timer);setStatus(ref&&!refused?'Wordt bewaard…':'Bewaard in deze browser');timer=setTimeout(save,700);paintNav()}
+async function save(){
+  if(!ref||!ready||refused){setStatus(refused?'Niet gedeeld: alleen in deze browser bewaard':'Bewaard in deze browser',refused);return}
+  if(saving){again=true;return}
+  saving=true;
+  try{await ref.set({artikelen:S.artikelen,at:now()});setStatus('Bewaard om '+new Date().toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}))}
+  catch(e){console.error('[oordelen] bewaren mislukt',e);if(e?.code==='invalid_argument'){refused=true;setStatus('Niet gedeeld: alleen in deze browser bewaard',true)}else setStatus('Bewaren mislukt, probeert het opnieuw',true);if(e?.code==='unavailable')setTimeout(save,1500+Math.random()*1000)}
+  saving=false;if(again){again=false;save()}
+}
+async function connect(){
+  try{[db,user]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')])}catch(e){console.warn('[oordelen] geen opslag',e)}
+  if(!db||!user){setStatus('Bewaard in deze browser');return}
+  uid=await user.id();
+  if(!uid){setStatus('Bewaard in deze browser');return}
+  ref=db.doc('oordelen/'+uid);
+  const t=setTimeout(()=>setStatus('Opslag nog niet bereikbaar; bewaard in deze browser',true),10000);
+  try{
+    const snap=await ref.get();clearTimeout(t);
+    const before=JSON.stringify(S.artikelen);
+    if(snap.exists)merge(S,snap.data());
+    ready=true;const u=$('#opslaguitleg');if(u)u.textContent='Uw antwoorden worden vanzelf bewaard, ook voor de eigenaar van deze pagina en de bewerkers, met uw naam en het tijdstip. U kunt stoppen en later verder. Werkt opslaan niet, dan blijven ze in deze browser staan en kunt u ze in het overzicht downloaden of kopiëren.';
+    const mine=snap.exists?JSON.stringify(snap.data().artikelen||{}):'{}';
+    if(JSON.stringify(S.artikelen)!==mine&&Object.keys(S.artikelen).length)save();else setStatus(snap.exists?'Bewaard':'Nog niets ingevuld');
+    if(JSON.stringify(S.artikelen)!==before){local();route()}
+    const w=await user.can?.('data.write');if(w===false){refused=true;setStatus('Alleen lezen: vraag om bewerkrechten',true)}
+  }catch(e){clearTimeout(t);console.error('[oordelen] lezen mislukt',e);setStatus('Opslag niet bereikbaar; bewaard in deze browser',true)}
+}
+
+/* ---------- oordeel ---------- */
+const O=id=>S.artikelen[id]||={voorkeur:'',toelichting:''};
+const done=id=>{const o=S.artikelen[id];if(!o)return 0;return o.voorkeur?2:o.toelichting?1:0};
+function paintNav(){
+  const cur=location.hash.slice(1);
+  $('#nav').innerHTML=D.map((a,i)=>{const s=done(a.id);return `<a href="#${a.id}" class="${s==2?'done':s?'half':''}"${cur==a.id?' aria-current="page"':''}><i>${s==2?'✓':''}</i>${i+1}. ${esc(a.naam)}</a>`}).join('');
+  $('#prog').textContent=D.filter(a=>done(a.id)==2).length+' van '+D.length+' beoordeeld';
+  $('#nav [aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+const seg=(name,lst,val,legend)=>`<div class="seg" role="radiogroup"${legend?` aria-label="${esc(legend)}"`:''}>${lst.map(([v,t])=>`<input type="radio" id="${name}-${v}" name="${name}" value="${v}"${val==v?' checked':''}><label for="${name}-${v}">${t}</label>`).join('')}</div>`;
+
+/* ---------- tekst ---------- */
+const regels=(r,pre)=>r.map((x,j)=>pre&&j==0?`<p><b>${pre}</b> ${esc(x)}</p>`:`<p${/^([a-z]|\d+|[ivx]+)\. /.test(x)?' class="sub"':''}>${esc(x)}</p>`).join('');
+const oud=a=>a.oud.map(o=>`<p class="k">${esc(o.kop)}</p>${regels(o.r)}`).join('');
+const bot=a=>{const h=a.huidig,n=h.leden.length>1;return h.leden.map((l,i)=>`<span class="rol">${n?`Lid ${i+1} · `:''}${esc(l.rol)}${l.uit?' · uit '+esc(l.uit):''}</span>${regels(l.r,n?(i+1)+'.':'')}${l.i.length?`<p class="ingr">Bot: ${esc(l.i.join('; '))}</p>`:''}`).join('')
+ +(h.weg.length?`<div class="box"><b>Weggelaten door de bot</b>${h.weg.map(w=>`<p>${esc(w)}</p>`).join('')}</div>`:'')
+ +(h.todo.length?`<div class="box"><b>Nog te doen volgens de bot</b>${h.todo.map(t=>`<p>${t.lid?'Lid '+t.lid+': ':''}${esc(t.t)}</p>`).join('')}</div>`:'')};
+const skill=a=>a.nieuw.map(x=>`<p class="k">Artikel ${esc(x.nummer)} ${esc(x.opschrift)}</p>${x.leden.map((l,i)=>regels(l,x.leden.length>1?(i+1)+'.':'')).join('')}`).join('')
+ +(a.open.length?`<div class="box"><b>Open punten volgens de skill</b>${a.open.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:'')
+ +`<details class="why"><summary>Waarom zo: ${a.ingrepen.length} ingrepen van de skill</summary><table class="stack"><thead><tr><th>Ingreep</th><th>Waarom</th></tr></thead><tbody>${a.ingrepen.map(([i,w])=>`<tr><td>${esc(i)}</td><td>${esc(w)}</td></tr>`).join('')}</tbody></table></details>`;
+
+function form(a){
+  const o=S.artikelen[a.id]||{},p=a.id;
+  return `<h3>Uw oordeel</h3><p class="hint">Wordt vanzelf bewaard. U kunt later terugkomen.</p>
+  <fieldset><legend>Welke versie heeft uw voorkeur?</legend>${seg(p+'-voorkeur',VOORKEUR,o.voorkeur,'Voorkeur')}</fieldset>
+  <label class="flab" for="${p}-toelichting">Toelichting</label><textarea id="${p}-toelichting" placeholder="Waarom deze versie? Wat klopt niet, of wat zou u anders schrijven?">${esc(o.toelichting)}</textarea>
+  <button class="btn go" data-go="next">${D.indexOf(a)<D.length-1?'Volgende artikel':'Naar het overzicht'}</button>`;
+}
+function artikel(a){
+  const i=D.indexOf(a);
+  return `<section class="wrap ahead"><div style="flex:1 1 300px"><p class="meta">Artikel ${esc(a.nummer)} · ${esc(a.soort)} · ${i+1} van ${D.length}</p><h2>${esc(a.naam)}</h2></div>
+  <div class="pn"><button class="btn" data-go="prev"${i?'':' disabled'}>Vorige</button><button class="btn" data-go="next">Volgende</button></div></section>
+  <div class="wrap grid">
+   <article class="col oud"><h3>Oud artikel<small>bestemmingsplan, zoals vastgesteld</small></h3>${oud(a)}</article>
+   <article class="col bot"><h3>Bot<small>huidige automatische voorzet in Locus</small></h3>${bot(a)}</article>
+   <article class="col skill"><h3>Bot + skill<small>${a.nieuw.length} artikelen, herschreven met de schrijfinstructie</small></h3>${skill(a)}</article>
+   <aside class="oordeel" id="form" data-id="${a.id}">${form(a)}</aside>
+  </div>`;
+}
+function uitleg(){
+  const a=D[0];
+  return `<section class="hero"><div class="wrap"><div><h2>Tien artikelen, drie versies. Welke is juist en bruikbaar?</h2>
+  <p>Locus zet artikelen uit een bestemmingsplan om naar regels voor het omgevingsplan. Wij willen weten of een taalmodel met een schrijfinstructie dat beter doet dan onze huidige bot, en vooral of de inhoud daarbij gelijk blijft. Per artikel vragen we alleen uw voorkeur en een toelichting.</p>
+  <p><button class="btn go" data-go="first">Begin met artikel 1</button></p></div>
+  <div class="peek" aria-hidden="true"><div><b>Oud artikel</b>${regels(a.oud[0].r)}</div><div><b>Bot</b>${regels(a.huidig.leden[0].r)}${regels(a.huidig.leden[1]?.r||[])}</div><div><b>Bot + skill</b>${regels(a.nieuw[1]?.leden.flat()||[])}</div></div></div></section>
+  <section class="wrap uit">
+   <div><h3>Wat u ziet</h3><p>Tien artikelen uit het bestemmingsplan Badhoevedorp-Lijnden Oost (gemeente Haarlemmermeer), van Agrarisch tot Waterstaat - Waterkering. Elk artikel staat in drie kolommen:</p>
+   <ol><li><b>Oud artikel</b>: de tekst uit het bestemmingsplan.</li><li><b>Bot</b>: het voorstel dat Locus nu automatisch maakt. De bot werkt met vaste regels: hij neemt elk lid over, vervangt woorden als ‘bestemming’ en ‘aanduiding’ en geeft elk lid een rol. Hij herschrijft niet.</li>
+   <li><b>Bot + skill</b>: hetzelfde artikel, herschreven door een taalmodel (Claude) met de schrijfinstructie ‘Goede regeltekst voor documenten met artikelstructuur’. Die volgt de Leidraad wetgevingskwaliteit stelsel Omgevingswet en het toepassingsprofiel omgevingsplan: één onderwerp per artikel, ten hoogste vijf leden, de vaste formule voor een vergunningplicht. Daardoor wordt één oud artikel vaak vijf of zes nieuwe.</li></ol></div>
+   <div><h3>Wat we per artikel vragen</h3><ol><li>Welke versie heeft uw voorkeur: de bot, bot + skill, of geen van beide?</li><li>Een toelichting: waarom, en wat er niet klopt. Het belangrijkste is of de omzetting de norm heeft veranderd; daar horen we het liefst van.</li></ol>
+   <p>Onder de versie van de skill staan de punten waar de skill moest kiezen hoe de oude tekst te lezen. Bent u het met een keuze niet eens, zet dat dan in de toelichting.</p></div>
+   <div><h3>Goed om te weten</h3><p>In de nieuwe versie staat X voor het hoofdstuknummer in het omgevingsplan, dat nog niet vastligt. Een […] markeert een gegeven dat de bron niet geeft; de skill vult dat bewust niet zelf in. Onder elke versie staat wat de bot of de skill zelf als open punt ziet.</p>
+   <p id="opslaguitleg">Uw antwoorden worden vanzelf in deze browser bewaard; u kunt dus stoppen en later verder. Klaar? Open het overzicht en download of kopieer uw oordelen, en stuur ze naar ons.</p></div>
+  </section>`;
+}
+
+/* ---------- overzicht ---------- */
+async function overzicht(){
+  const main=$('#main');
+  main.innerHTML=`<section class="wrap ov"><h2>Overzicht van de oordelen</h2><p class="meta" id="ovsub">Wordt geladen…</p><div id="ovbody"></div></section>`;
+  let rows=[{wie:'U',art:S.artikelen,eigen:true}];
+  if(db&&user){
+    try{
+      const q=await db.collection('oordelen').get();
+      const others=q.docs.filter(d=>d.exists&&d.id!==uid);
+      let ps={};try{ps=await user.profiles(others.map(d=>d.id))||{}}catch(e){console.warn('[oordelen] namen niet op te halen',e)}
+      rows=rows.concat(others.map(d=>({wie:ps[d.id]?.name||'Beoordelaar',art:d.data().artikelen||{}})));
+    }catch(e){console.error('[oordelen] overzicht lezen mislukt',e)}
+  }
+  if(!$('#ovbody'))return;
+  const lijst=[];
+  for(const r of rows)for(const a of D){const o=r.art[a.id];if(o&&(done(a.id)||!r.eigen))lijst.push({r,a,o})}
+  const tel=k=>lijst.filter(x=>x.o.voorkeur==k).length;
+  $('#ovsub').textContent=rows.length>1?`${rows.length} beoordelaars, ${lijst.length} ingevulde artikelen`:`Uw eigen oordelen: ${D.filter(a=>done(a.id)==2).length} van ${D.length} artikelen volledig. Oordelen van anderen ziet alleen de eigenaar.`;
+  const cells=x=>[x.a.naam,x.r.wie,lbl(VOORKEUR,x.o.voorkeur),x.o.toelichting||''];
+  const kop=['Artikel','Beoordelaar','Voorkeur','Toelichting'];
+  $('#ovbody').innerHTML=lijst.length?`<div class="sum"><div><strong>${tel('bot')}</strong><span>voorkeur voor de bot</span></div><div><strong>${tel('skill')}</strong><span>voorkeur voor bot + skill</span></div><div><strong>${tel('geen')}</strong><span>geen van beide</span></div></div>
+   <div class="tools"><button class="btn go" id="dl">Download als bestand</button><button class="btn" id="copy">Kopieer als tabel</button><span class="status" id="copied"></span></div>
+   <table class="stack"><thead><tr>${kop.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${lijst.map(x=>`<tr>${cells(x).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`
+   :`<p class="empty">Nog geen oordelen ingevuld. <a href="#${D[0].id}">Begin met artikel 1</a>.</p>`;
+  const csv=()=>'\ufeff'+[kop,...lijst.map(cells)].map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+  $('#dl')?.addEventListener('click',async()=>{
+    const name='oordelen-transitievoorstellen.csv';
+    const dls=await window.claude?.use?.('downloads').catch(()=>null);
+    try{if(dls)await dls.save({filename:name,data:csv()});else{const u=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));const l=document.createElement('a');l.href=u;l.download=name;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+      $('#copied').textContent='Het bestand opent in Excel. Stuur het naar degene die u deze pagina gaf.'}
+    catch(e){console.warn('[oordelen] downloaden lukte niet',e);$('#copied').textContent='Downloaden lukte niet. Gebruik Kopieer als tabel.'}
+  });
+  $('#copy')?.addEventListener('click',async()=>{
+    const tsv=[kop,...lijst.map(cells)].map(r=>r.map(c=>String(c).replace(/[\t\n]+/g,' ')).join('\t')).join('\n');
+    try{await Promise.race([navigator.clipboard.writeText(tsv),new Promise((_,r)=>setTimeout(()=>r(new Error('geen antwoord')),2500))]);$('#copied').textContent='Gekopieerd. Plak het in Excel of een e-mail.'}
+    catch(e){console.warn('[oordelen] kopiëren geweigerd',e);$('#copied').textContent='Kopiëren lukte niet. Selecteer de tekst hieronder en kopieer die zelf.';
+      let t=$('#tsv');if(!t){t=document.createElement('textarea');t.id='tsv';t.readOnly=true;t.setAttribute('aria-label','Oordelen als tabel');$('.tools').after(t)}t.value=tsv;t.focus();t.select()}
+  });
+}
+
+/* ---------- route ---------- */
+function measure(){const t=$('#top');document.documentElement.style.setProperty('--hh',(getComputedStyle(t).position=='sticky'?t.offsetHeight:0)+'px')}
+function route(){
+  const h=location.hash.slice(1),a=D.find(x=>x.id==h),main=$('#main');
+  $('#l-uitleg').toggleAttribute('aria-current',h=='uitleg'||(!a&&h!='overzicht'));
+  $('#l-overzicht').toggleAttribute('aria-current',h=='overzicht');
+  if(h=='overzicht')overzicht();else main.innerHTML=a?artikel(a):uitleg();
+  paintNav();measure();
+}
+function go(d){const h=location.hash.slice(1),i=D.findIndex(x=>x.id==h);
+  if(d=='first')location.hash=D[0].id;
+  else if(d=='prev'&&i>0)location.hash=D[i-1].id;
+  else if(d=='next')location.hash=i<D.length-1?D[i+1].id:'overzicht';
+  scrollTo({top:0});}
+addEventListener('hashchange',route);
+addEventListener('resize',measure);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+document.addEventListener('change',e=>{
+  const f=e.target.closest('#form');if(!f||e.target.type!='radio')return;
+  const o=O(f.dataset.id);if(e.target.name==f.dataset.id+'-voorkeur')o.voorkeur=e.target.value;
+  o.at=now();changed();
+});
+document.addEventListener('input',e=>{const f=e.target.closest('#form');if(!f||e.target.tagName!='TEXTAREA')return;const o=O(f.dataset.id);o.toelichting=e.target.value;o.at=now();changed()});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;route();connect()}).catch(e=>{console.error('[oordelen] data niet geladen',e);$('#main').innerHTML='<p class="wrap empty">De artikelen konden niet worden geladen. Ververs de pagina.</p>'});
+}
+</script>
+</body>
+</html>
