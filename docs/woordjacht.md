@@ -1,0 +1,69 @@
+# Woordjacht (`public/woordjacht/`)
+
+Nederlands woordspel (4x4-raster, 90 seconden), volledig client-side.
+
+- `public/woordjacht/woorden.txt` is **gegenereerd**, niet met de hand bewerkt.
+  Opnieuw bouwen: `python3 tools/bouw-woordenlijst.py`. Bron is de
+  OpenTaal-woordenlijst; `public/woordjacht/woorden-LICENSE.txt` moet ernaast blijven
+  staan (licentievoorwaarde) en dus mee gedeployd worden.
+- Punten = aantal letters per woord; DOEL is het maximum van dat raster, dus
+  het percentage is vergelijkbaar tussen rasters.
+- De tegenstanders hebben **bijnamen**, geen voornamen: een ranglijst vol
+  Sanne en Joost leest als een klassenlijst. Houd nieuwe namen onder de
+  zestien tekens, anders loopt de ranglijststrip op een smalle telefoon vol.
+  `DUOS` zijn namen die samen op het bord horen (`Folkert<3 Sanne` en
+  `Sanne<3 Folkert`); `kiesNamen` haalt de partner erbij zodra er een getrokken
+  wordt. Namen gaan overal door `ontsnap()`, dus een `<` in een naam is veilig
+  — maar controleer dat bij nieuwe weergavepaden opnieuw.
+- **De sterkte van de tegenstanders is geijkt op een veld van negentien.** Je
+  speelt niet tegen de mediaan maar tegen de *beste van negentien trekkingen*,
+  en die ligt fors hoger. Toen het veld van 5 naar 19 ging werd het spel
+  daardoor ineens veel zwaarder zonder dat er aan `NIVEAUS` iets veranderd was.
+  Meet bij elke aanpassing wat de BESTE bot haalt, niet de mediaan. Huidige
+  ijking (percentage van het rastermaximum, mediaan over 30 rondes):
+  makkelijk 9%, normaal 15%, lastig 22%, meester 36%.
+- **Minstens om de ronde een woord van negen letters of meer.** Vanzelf heeft
+  maar 9,5% van de rasters er een. `maakRaster` eist er daarom periodiek een:
+  solo via een schuld (had de vorige ronde er geen, dan moet deze het
+  leveren), bij samen spelen via een trekking uit het zaadje — die moet de
+  eerste uit de generator blijven, anders leiden browsers verschillende
+  rasters af. Gemeten resultaat: 52,5% van de rondes, en twee saaie rondes op
+  rij kwam nog 1 keer in 200 voor.
+- Het veld telt altijd 20 deelnemers: de speler plus 19 tegenstanders. Die
+  tegenstanders kiezen echte woorden uit het opgeloste raster en vinden die op
+  geplande tijdstippen, elk volgens een profiel (spurter, denker, gestaag,
+  golver, laatkomer). Daardoor blijft de ranglijst tijdens de ronde schuiven.
+  Bij samen spelen komen echte medespelers er bovenop, dus dan zijn het er
+  meer dan 20. Bots halverwege een ronde wegnemen zou scores van het bord
+  laten verdwijnen; dat is erger dan een veld van 22.
+- **De eindstand moet bij alle spelers gelijk uitpakken.** Drie dingen bewaken
+  dat, en ze zijn alle drie een keer misgegaan: (1) het scorebord wordt tijdens
+  de scorebordfase opnieuw getekend als er verse standen binnenkomen, anders
+  bevriest ieders scherm op de laatste polling vóór de finish; (2) bij de
+  finish gaat de eigen eindstand meteen de deur uit in plaats van bij de
+  volgende polling; (3) de sortering gebruikt een sleutel die overal hetzelfde
+  is — geen `localeCompare` (taalafhankelijk) en geen `isIk` (verschilt per
+  speler per definitie). Voeg nooit een sorteercriterium toe dat van de kijker
+  afhangt.
+- **Samen spelen** loopt via `api/` (zie `api/README.md`). De server stuurt
+  alleen een zaadje; elke browser leidt daar hetzelfde raster en dezelfde
+  tegenstanders uit af. Alle willekeur loopt daarom via `zaadbareWillekeur`,
+  niet via `Math.random` — nieuwe willekeur in het spel moet dat pad volgen,
+  anders lopen browsers in een gedeelde ronde uit elkaar.
+- `API_BASIS` boven in `woordjacht.js` wijst naar `https://api.elconteo.nl`
+  (Coolify op `apps-1`). Leeg maken schakelt samen spelen uit; de knop verdwijnt dan en
+  `Samen.vraag` weigert, zodat er nooit een verzoek naar de eigen site gaat.
+- **Slepen gaat op middelpunten, niet op rechthoeken.** Een steen oppikken
+  zodra je hem ergens raakt maakt schuine halen onbruikbaar: op de diagonaal
+  tussen twee buren zit je 48 tot 57 px van het middelpunt van de tussensteen,
+  maar al na 3 a 4 px wiebel in zijn rechthoek. `vakBijPunt` kijkt daarom naar
+  de afstand tot het middelpunt (`RAAKSTRAAL`, deel van de hart-op-hartafstand),
+  en `volgHaal` loopt de lijn tussen twee muisposities af zodat een snelle haal
+  geen steen overslaat. Gemeten speelruimte: 18 px bij 320 px breed tot 28 px
+  bij 768 px. Een tik gebruikt nog wel gewoon `elementFromPoint` — die is
+  bedoeld en mag ruimhartig zijn.
+- **Let op bij `hidden`:** de browser verbergt `[hidden]` via de
+  useragent-stijl, en die verliest van elke auteursregel met een eigen
+  `display`. `.knop { display: block }` maakte een verborgen knop daardoor
+  gewoon zichtbaar. De stylesheet bevat nu `[hidden] { display: none
+  !important }` — haal die regel niet weg.
